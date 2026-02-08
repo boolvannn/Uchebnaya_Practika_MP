@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:microcharts="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+             x:Class="Investmentcalc.CalculatorPage"
+             BackgroundColor="#F5F5F5">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="15">
+
+                <!-- Заголовок -->
+                <Grid ColumnDefinitions="40,*,80">
+                    <Border Grid.Column="0" WidthRequest="40" HeightRequest="40" 
+                            StrokeThickness="0" StrokeShape="RoundRectangle 20"
+                            BackgroundColor="#6B7280" Padding="0">
+                        <Label Text="IC" TextColor="White" FontSize="16" 
+                               FontAttributes="Bold" HorizontalOptions="Center" 
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Grid.Column="1" Text="Investment Calculator" FontSize="16" 
+                           TextColor="#374151" VerticalOptions="Center" Margin="10,0,0,0"/>
+                    <Button Grid.Column="2" Text="Профиль" FontSize="12" 
+                            BackgroundColor="Transparent" TextColor="#6B7280" 
+                            Clicked="OnProfileClicked"/>
+                </Grid>
+
+                <!-- Табы -->
+                <Grid ColumnDefinitions="*,*" Margin="0,10,0,0">
+                    <Border x:Name="CalculatorTab" Grid.Column="0" BackgroundColor="White" 
+                            StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="12">
+                        <Label Text="Калькулятор" HorizontalOptions="Center" 
+                               TextColor="#374151" FontSize="14"/>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCalculatorTabTapped"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border x:Name="ProfileTabButton" Grid.Column="1" 
+                            BackgroundColor="#E5E7EB" StrokeThickness="0" 
+                            StrokeShape="RoundRectangle 15" Padding="12">
+                        <Label Text="Профиль" HorizontalOptions="Center" 
+                               TextColor="#6B7280" FontSize="14"/>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnProfileTabTapped"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+
+                <!-- Описание -->
+                <Border BackgroundColor="White" StrokeThickness="0" 
+                        StrokeShape="RoundRectangle 15" Padding="15">
+                    <Label Text="Рассчитайте потенциальную доходность инвестиций с учетом процента и регулярных взносов" 
+                           TextColor="#6B7280" FontSize="13" HorizontalTextAlignment="Center" 
+                           LineBreakMode="WordWrap"/>
+                </Border>
+
+                <!-- Параметры расчёта -->
+                <Border x:Name="ParametersSection" BackgroundColor="White" 
+                        StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="20">
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="Параметры расчёта" FontSize="16" FontAttributes="Bold" 
+                               TextColor="#1F2937" HorizontalOptions="Center"/>
+
+                        <!-- Начальная сумма -->
+                        <Label Text="Начальная сумма" TextColor="#374151" FontSize="13"/>
+                        <Border BackgroundColor="#F3F4F6" StrokeThickness="0" 
+                                StrokeShape="RoundRectangle 12" Padding="0" HeightRequest="45">
+                            <Entry x:Name="InitialAmount" Text="100000" 
+                                   Keyboard="Numeric" TextColor="#1F2937" Margin="12,0"
+                                   TextChanged="OnParameterChanged"/>
+                        </Border>
+
+                        <!-- Ежемесячный взнос -->
+                        <Label Text="Ежемесячный взнос" TextColor="#374151" FontSize="13"/>
+                        <Border BackgroundColor="#F3F4F6" StrokeThickness="0" 
+                                StrokeShape="RoundRectangle 12" Padding="0" HeightRequest="45">
+                            <Entry x:Name="MonthlyContribution" Text="10000" 
+                                   Keyboard="Numeric" TextColor="#1F2937" Margin="12,0"
+                                   TextChanged="OnParameterChanged"/>
+                        </Border>
+
+                        <!-- Годовая доходность -->
+                        <Label Text="Годовая доходность (%)" TextColor="#374151" FontSize="13"/>
+                        <Border BackgroundColor="#F3F4F6" StrokeThickness="0" 
+                                StrokeShape="RoundRectangle 12" Padding="0" HeightRequest="45">
+                            <Entry x:Name="AnnualReturn" Text="7" 
+                                   Keyboard="Numeric" TextColor="#1F2937" Margin="12,0"
+                                   TextChanged="OnParameterChanged"/>
+                        </Border>
+
+                        <!-- Период -->
+                        <Label Text="Период (лет)" TextColor="#374151" FontSize="13"/>
+                        <Border BackgroundColor="#F3F4F6" StrokeThickness="0" 
+                                StrokeShape="RoundRectangle 12" Padding="0" HeightRequest="45">
+                            <Entry x:Name="Period" Text="10" 
+                                   Keyboard="Numeric" TextColor="#1F2937" Margin="12,0"
+                                   TextChanged="OnParameterChanged"/>
+                        </Border>
+
+                        <!-- Кнопки выбора отображения -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                            <Button x:Name="ChartButton" Grid.Column="0" Text="График роста" 
+                                    BackgroundColor="#E5E7EB" TextColor="#374151" 
+                                    CornerRadius="12" HeightRequest="45" FontSize="13"
+                                    Clicked="OnShowChartClicked"/>
+                            <Button x:Name="TableButton" Grid.Column="1" Text="Распределение" 
+                                    BackgroundColor="#E5E7EB" TextColor="#374151" 
+                                    CornerRadius="12" HeightRequest="45" FontSize="13"
+                                    Clicked="OnShowTableClicked"/>
+                        </Grid>
+
+                        <!-- Динамика роста инвестиций - кнопка -->
+                        <Button Text="Динамика роста инвестиций" 
+                                BackgroundColor="Transparent" TextColor="#6B7280" 
+                                BorderColor="#D1D5DB" BorderWidth="1" CornerRadius="12" 
+                                HeightRequest="45" FontSize="13" Clicked="OnCalculateClicked"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- График -->
+                <Border x:Name="ChartSection" IsVisible="False" BackgroundColor="White" 
+                        StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Динамика роста инвестиций" FontSize="14" 
+                               FontAttributes="Bold" TextColor="#1F2937" 
+                               HorizontalOptions="Center"/>
+
+                        <!-- Заглушка для графика - в реальном приложении используйте библиотеку графиков -->
+                        <Border BackgroundColor="#F9FAFB" StrokeThickness="0" 
+                                StrokeShape="RoundRectangle 10"
+                                HeightRequest="200" Padding="10">
+                            <microcharts:ChartView x:Name="ChartView" HeightRequest="200"/>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Таблица -->
+                <Border x:Name="TableSection" IsVisible="False" BackgroundColor="White" 
+                        StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Подробная таблица по годам" FontSize="14" 
+                               FontAttributes="Bold" TextColor="#1F2937" 
+                               HorizontalOptions="Center"/>
+
+                        <CollectionView x:Name="YearlyDataTable" HeightRequest="300">
+                            <CollectionView.Header>
+                                <Grid ColumnDefinitions="50,*,*,*" Padding="5" 
+                                      BackgroundColor="#F3F4F6">
+                                    <Label Grid.Column="0" Text="Год" FontSize="11" 
+                                           FontAttributes="Bold" TextColor="#6B7280"/>
+                                    <Label Grid.Column="1" Text="Сумма" FontSize="11" 
+                                           FontAttributes="Bold" TextColor="#6B7280"/>
+                                    <Label Grid.Column="2" Text="Взнос" FontSize="11" 
+                                           FontAttributes="Bold" TextColor="#6B7280"/>
+                                    <Label Grid.Column="3" Text="Доходность" FontSize="11" 
+                                           FontAttributes="Bold" TextColor="#6B7280"/>
+                                </Grid>
+                            </CollectionView.Header>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="50,*,*,*" Padding="5">
+                                        <Label Grid.Column="0" Text="{Binding Year}" 
+                                               FontSize="11" TextColor="#374151"/>
+                                        <Label Grid.Column="1" Text="{Binding Total}" 
+                                               FontSize="11" TextColor="#374151"/>
+                                        <Label Grid.Column="2" Text="{Binding Contribution}" 
+                                               FontSize="11" TextColor="#374151"/>
+                                        <Label Grid.Column="3" Text="{Binding Returns}" 
+                                               FontSize="11" TextColor="#10B981"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Результат и кнопки -->
+                <Border x:Name="ResultSection" IsVisible="False" BackgroundColor="White" 
+                        StrokeThickness="0" StrokeShape="RoundRectangle 15" Padding="20">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Результат" FontSize="14" FontAttributes="Bold" 
+                               TextColor="#1F2937" HorizontalOptions="Center"/>
+
+                        <Button Text="Скачать отчёт" 
+                                BackgroundColor="Transparent" 
+                                TextColor="#6B7280" 
+                                BorderColor="#D1D5DB" 
+                                BorderWidth="1" 
+                                CornerRadius="12" 
+                                HeightRequest="45" 
+                                FontSize="13"
+                                Clicked="OnDownloadReportClicked"/>
+
+                        <Button Text="Сохранить" BackgroundColor="#6B7280" 
+                                TextColor="White" CornerRadius="12" HeightRequest="45" 
+                                FontSize="13" Clicked="OnSaveClicked"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

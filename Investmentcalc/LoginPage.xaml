@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Investmentcalc.LoginPage"
+             BackgroundColor="#F5F5F5">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="30" Spacing="20">
+
+                <!-- Заголовок приложения -->
+                <HorizontalStackLayout Spacing="10" Margin="0,20,0,30">
+                    <Border WidthRequest="40" HeightRequest="40" 
+                            StrokeThickness="0" StrokeShape="RoundRectangle 20"
+                            BackgroundColor="#6B7280" Padding="0">
+                        <Label Text="IC" TextColor="White" FontSize="16" 
+                               FontAttributes="Bold" HorizontalOptions="Center" 
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Investment Calculator" FontSize="18" 
+                           TextColor="#374151" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+                <!-- Вход в аккаунт -->
+                <Label Text="Вход в аккаунт" FontSize="24" FontAttributes="Bold" 
+                       TextColor="#1F2937" Margin="0,0,0,20"/>
+
+                <!-- Переключатель Вход/Регистрация -->
+                <Grid ColumnDefinitions="*,*" Margin="0,0,0,20">
+                    <Border x:Name="LoginTab" Grid.Column="0" BackgroundColor="White" 
+                            StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="15">
+                        <Label Text="Вход" HorizontalOptions="Center" 
+                               TextColor="#374151" FontSize="16"/>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnLoginTabTapped"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border x:Name="RegisterTab" Grid.Column="1" BackgroundColor="#E5E7EB" 
+                            StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="15">
+                        <Label Text="Регистрация" HorizontalOptions="Center" 
+                               TextColor="#6B7280" FontSize="16"/>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnRegisterTabTapped"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+
+                <!-- Форма входа -->
+                <VerticalStackLayout x:Name="LoginForm" Spacing="15" IsVisible="True">
+                    <Label Text="Email" TextColor="#374151" FontSize="14"/>
+                    <Border BackgroundColor="#E5E7EB" StrokeThickness="0" 
+                            StrokeShape="RoundRectangle 15" Padding="0" HeightRequest="50">
+                        <Entry x:Name="LoginEmail" Placeholder="your@gmail.com" 
+                               PlaceholderColor="#9CA3AF" TextColor="#1F2937" 
+                               Keyboard="Email" Margin="15,0"/>
+                    </Border>
+
+                    <Label Text="Пароль" TextColor="#374151" FontSize="14"/>
+                    <Border BackgroundColor="#E5E7EB" StrokeThickness="0" 
+                            StrokeShape="RoundRectangle 15" Padding="0" HeightRequest="50">
+                        <Entry x:Name="LoginPassword" Placeholder="••••••••••" 
+                               PlaceholderColor="#9CA3AF" TextColor="#1F2937" 
+                               IsPassword="True" Margin="15,0"/>
+                    </Border>
+
+                    <Button x:Name="LoginButton" Text="Войти" BackgroundColor="#6B7280" 
+                            TextColor="White" CornerRadius="15" HeightRequest="50" 
+                            FontSize="16" Margin="0,10,0,0" Clicked="OnLoginClicked"/>
+                </VerticalStackLayout>
+
+                <!-- Форма регистрации -->
+                <VerticalStackLayout x:Name="RegisterForm" Spacing="15" IsVisible="False">
+                    <Label Text="Имя" TextColor="#374151" FontSize="14"/>
+                    <Border BackgroundColor="#E5E7EB" StrokeThickness="0" 
+                            StrokeShape="RoundRectangle 15" Padding="0" HeightRequest="50">
+                        <Entry x:Name="RegisterName" Placeholder="name_user" 
+                               PlaceholderColor="#9CA3AF" TextColor="#1F2937" Margin="15,0"/>
+                    </Border>
+
+                    <Label Text="Email" TextColor="#374151" FontSize="14"/>
+                    <Border BackgroundColor="#E5E7EB" StrokeThickness="0" 
+                            StrokeShape="RoundRectangle 15" Padding="0" HeightRequest="50">
+                        <Entry x:Name="RegisterEmail" Placeholder="your@gmail.com" 
+                               PlaceholderColor="#9CA3AF" TextColor="#1F2937" 
+                               Keyboard="Email" Margin="15,0"/>
+                    </Border>
+
+                    <Label Text="Пароль" TextColor="#374151" FontSize="14"/>
+                    <Border BackgroundColor="#E5E7EB" StrokeThickness="0" 
+                            StrokeShape="RoundRectangle 15" Padding="0" HeightRequest="50">
+                        <Entry x:Name="RegisterPassword" Placeholder="••••••••••" 
+                               PlaceholderColor="#9CA3AF" TextColor="#1F2937" 
+                               IsPassword="True" Margin="15,0"/>
+                    </Border>
+
+                    <Button x:Name="RegisterButton" Text="Зарегистрироваться" 
+                            BackgroundColor="#6B7280" TextColor="White" CornerRadius="15" 
+                            HeightRequest="50" FontSize="16" Margin="0,10,0,0" 
+                            Clicked="OnRegisterClicked"/>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>
