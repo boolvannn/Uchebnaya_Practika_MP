@@ -1,4 +1,4 @@
-﻿using QuestPDF.Fluent;
+using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 using Investmentcalc.Models;
@@ -14,8 +14,27 @@ public class PdfService
         Calculation calculation,
         List<YearlyData> yearlyData)
     {
-        var fileName = $"Расчет_{calculation.Name}_{DateTime.Now:yyyyMMdd}.pdf";
-        var filePath = Path.Combine(FileSystem.CacheDirectory, fileName);
+        var folderPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "InvestmentReports");
+
+        if (!Directory.Exists(folderPath))
+        {
+            Directory.CreateDirectory(folderPath);
+        }
+
+        var safeName = calculation.Name
+            .Replace(" ", "_")
+            .Replace("\\", "")
+            .Replace("/", "")
+            .Replace(":", "")
+            .Replace("*", "")
+            .Replace("?", "")
+            .Replace("\"", "")
+            .Replace("<", "")
+            .Replace(">", "")
+            .Replace("|", "");
+
+        var fileName = $"Расчет_{safeName}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
+        var filePath = Path.Combine(folderPath, fileName);
 
         await Task.Run(() =>
         {
@@ -77,6 +96,9 @@ public class PdfService
                 });
             }).GeneratePdf(filePath);
         });
+
+        // Выводим путь для информации
+        Console.WriteLine($"PDF сохранен в: {filePath}");
 
         return filePath;
     }
